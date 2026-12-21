@@ -1,0 +1,7 @@
+target/
+uploads/
+*.log
+.git/
+.idea/
+*.iml
+src/main/resources/application.properties

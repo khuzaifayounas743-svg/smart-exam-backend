@@ -1,0 +1,14 @@
+spring.application.name=backend
+server.port=${PORT:8080}
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/smart_exam_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Karachi}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=${SHOW_SQL:false}
+spring.jpa.properties.hibernate.format_sql=false
+spring.jpa.open-in-view=false
+groq.api.key=${GROQ_API_KEY:}
+groq.model=${GROQ_MODEL:openai/gpt-oss-120b}
+spring.servlet.multipart.max-file-size=25MB
+spring.servlet.multipart.max-request-size=26MB
