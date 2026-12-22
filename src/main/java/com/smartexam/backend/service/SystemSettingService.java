@@ -15,9 +15,9 @@ public class SystemSettingService {
     }
 
     public SystemSetting getSettings() {
-        return repository.findFirstByUniversityIsNull().orElseGet(() -> {
-            List<SystemSetting> settings = repository.findAll();
-            if (!settings.isEmpty()) return settings.get(0);
+        SystemSetting settings = repository.findFirstByUniversityIsNull().orElseGet(() -> {
+            List<SystemSetting> existing = repository.findAll();
+            if (!existing.isEmpty()) return existing.get(0);
             SystemSetting defaultSettings = new SystemSetting();
             defaultSettings.setSystemName("Smart Exam System");
             defaultSettings.setDefaultExamDuration(60);
@@ -25,6 +25,13 @@ public class SystemSettingService {
             defaultSettings.setMaintenanceMode(false);
             return repository.save(defaultSettings);
         });
+        String envKey = System.getenv("SMART_EXAM_ADMIN_SECRET_KEY");
+        boolean keyMissing = settings.getAdminSecretKey() == null || settings.getAdminSecretKey().isBlank();
+        if (settings.getUniversity() == null && keyMissing && envKey != null && !envKey.isBlank()) {
+            settings.setAdminSecretKey(envKey.trim());
+            return repository.save(settings);
+        }
+        return settings;
     }
 
     public SystemSetting getSettingsForUniversity(University university) {
