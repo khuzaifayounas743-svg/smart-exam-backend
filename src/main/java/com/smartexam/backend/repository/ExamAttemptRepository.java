@@ -12,6 +12,7 @@ public interface ExamAttemptRepository extends JpaRepository<ExamAttempt, Long> 
     boolean existsByExamIdAndRollNo(Long examId, Integer rollNo);
     boolean existsByExamId(Long examId);
     List<ExamAttempt> findByExamId(Long examId);
+    List<ExamAttempt> findByExamIdIn(java.util.Collection<Long> examIds);
     boolean existsByRollNo(Integer rollNo);
     boolean existsByExamIdIn(java.util.Collection<Long> examIds);
     @Query("SELECT MAX(ea.rollNo) FROM ExamAttempt ea")

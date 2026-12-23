@@ -11,12 +11,15 @@ public class NotificationService {
     private final EnrollmentRepository enrollments;
     private final StudentRepository students;
     private final ExamAttemptRepository attempts;
+    private final PushNotificationService pushNotifications;
     public NotificationService(AppNotificationRepository notifications, EnrollmentRepository enrollments,
-                               StudentRepository students, ExamAttemptRepository attempts) {
+                               StudentRepository students, ExamAttemptRepository attempts,
+                               PushNotificationService pushNotifications) {
         this.notifications = notifications;
         this.enrollments = enrollments;
         this.students = students;
         this.attempts = attempts;
+        this.pushNotifications = pushNotifications;
     }
     public void notifyUser(Long userId, String title, String message, String type) {
         if (userId == null) return;
@@ -28,6 +31,10 @@ public class NotificationService {
         n.setRead(false);
         n.setCreatedAt(LocalDateTime.now());
         notifications.save(n);
+        try {
+            pushNotifications.sendToUserAsync(userId, title, message, type);
+        } catch (Exception ignored) {
+        }
     }
     public void notifyOfferingStudents(Long offeringId, String title, String message, String type) {
         if (offeringId == null) return;
